@@ -1,0 +1,25 @@
+<div class="container">
+  <h1 class="titulo">➕ Novo Produto</h1>
+
+  <%= form_with model: @produto, local: true do |f| %>
+
+    <div class="campo">
+      <%= f.label :nome %><br>
+      <%= f.text_field :nome %>
+    </div>
+
+    <div class="campo">
+      <%= f.label :preco %><br>
+      <%= f.number_field :preco, step: 0.01 %>
+    </div>
+
+    <div class="campo">
+      <%= f.label :estoque %><br>
+      <%= f.number_field :estoque %>
+    </div>
+
+    <br>
+
+    <%= f.submit "Criar Produto", class: "botao" %>
+  <% end %>
+</div>

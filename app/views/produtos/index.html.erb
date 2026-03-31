@@ -1,0 +1,32 @@
+<div class="container">
+  <h1 class="titulo">📦 Produtos</h1>
+
+  <%= link_to "➕ Novo Produto", new_produto_path, class: "botao" %>
+
+  <table class="tabela">
+    <tr>
+      <th>Nome</th>
+      <th>Preço</th>
+      <th>Estoque</th>
+      <th>Ações</th>
+    </tr>
+
+    <% @produtos.each do |produto| %>
+      <tr>
+        <td><%= produto.nome %></td>
+        <td>R$ <%= produto.preco %></td>
+        <td><%= produto.estoque %></td>
+        <td>
+          <%= link_to "✏️ Editar", edit_produto_path(produto), class: "acao-editar" %>
+
+          |
+
+          <%= button_to "🗑️ Excluir", produto_path(produto),
+                method: :delete,
+                form: { data: { turbo: false } },
+                class: "acao-excluir" %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+</div>

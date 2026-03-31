@@ -1,0 +1,15 @@
+<h1>Nova Venda</h1>
+
+<form action="/vendas" method="post">
+  <%= csrf_meta_tags %>
+
+  <% @produtos.each do |produto| %>
+    <div>
+      <%= produto.nome %> - R$ <%= produto.preco %>
+      <input type="hidden" name="itens[][produto_id]" value="<%= produto.id %>">
+      <input type="number" name="itens[][quantidade]" placeholder="Qtd">
+    </div>
+  <% end %>
+
+  <button type="submit">Finalizar Venda</button>
+</form>
